@@ -1,0 +1,27 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kpi-dashboard-frontend
+  namespace: frontend-cluster
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kpi-dashboard-frontend
+  template:
+    metadata:
+      labels:
+        app: kpi-dashboard-frontend
+    spec:
+      containers:
+      - name: kpi-dashboard-frontend
+        image: ghcr.io/prod-b2b-ggj-platform/kpi-dashboard-frontend:10.0.0.1
+        ports:
+        - containerPort: 3027
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
